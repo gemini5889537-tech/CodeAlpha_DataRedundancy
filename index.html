@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Redundancy Removal</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:16px}
+input,button{width:100%;box-sizing:border-box;padding:10px;margin:5px 0}
+.msg{padding:10px;border-radius:6px;color:#111}
+.unique{background:#c8f0c8}.redundant,.invalid{background:#f8c8c8}.possible{background:#ffe9a8}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<h2>Data Redundancy Removal System</h2>
+<form method="post">
+  <input name="name" placeholder="Name" value="{{ form.name }}" required>
+  <input name="email" type="email" placeholder="Email" value="{{ form.email }}" required>
+  <input name="phone" placeholder="Phone" value="{{ form.phone }}" required>
+  <button>Submit</button>
+  {% if message %}<p class="msg {{ status }}"><b>{{ status|upper }}:</b> {{ message }}</p>{% endif %}
+  {% if status == "possible" %}
+  <button name="confirm" value="1">Different person (false positive), add it</button>
+  {% endif %}
+</form>
+<h3>Verified records ({{ rows|length }})</h3>
+<table>
+<tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+{% for n, e, p in rows %}<tr><td>{{ n }}</td><td>{{ e }}</td><td>{{ p }}</td></tr>{% endfor %}
+</table>
+</body>
+</html>
